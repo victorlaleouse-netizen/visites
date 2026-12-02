@@ -10442,4 +10442,22 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
-</script><script>(function(){var h=function(){var e=document.getElementById('help');if(e)e.classList.add('hide');};document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#goBtn')||e.target.id==='help')h();});document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')h();});})();</script></body></html>
+</script><script>(function(){var h=function(){var e=document.getElementById('help');if(e)e.classList.add('hide');};document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#goBtn')||e.target.id==='help')h();});document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='Enter')h();});})();</script><script>
+(function(){
+  const $=id=>document.getElementById(id), dispatch=()=>dispatchEvent(new Event('resize'));
+  $('furnBtn').onclick=()=>{const c=$('furnCk');c.checked=!c.checked;c.dispatchEvent(new Event('change'));$('furnBtn').classList.toggle('on',c.checked);};
+  $('mapBtn').onclick=()=>{const h=$('map').classList.toggle('hide');$('mapBtn').classList.toggle('on',!h);};
+  $('setBtn').onclick=e=>{e.stopPropagation();$('setBtn').classList.toggle('on',$('settings').classList.toggle('open'));};
+  document.addEventListener('pointerdown',e=>{const s=$('settings');if(s.classList.contains('open')&&!s.contains(e.target)&&!$('setBtn').contains(e.target)){s.classList.remove('open');$('setBtn').classList.remove('on');}});
+  $('fsBtn').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else(document.documentElement.requestFullscreen||function(){}).call(document.documentElement);};
+  document.addEventListener('fullscreenchange',()=>setTimeout(dispatch,60));
+  $('helpBtn').onclick=()=>$('help').classList.remove('hide');
+  $('goBtn').onclick=()=>$('help').classList.add('hide');
+  $('help').addEventListener('click',e=>{if(e.target.id==='help')$('help').classList.add('hide');});
+  const nav=window.__app&&window.__app.nav;
+  document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;
+    const on=e=>{e.preventDefault();if(nav)nav.keys[k]=true;},off=()=>{if(nav)nav.keys[k]=false;};
+    b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off);});
+  dispatch();
+})();
+</script></body></html>
